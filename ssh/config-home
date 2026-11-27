@@ -48,6 +48,10 @@ Host imac
 	HostName 192.168.50.55
 	User leafbird
 
+Host imac-ts
+	HostName leafbird-imac
+	User leafbird
+
 # raspberry pi -------------------
 Host pi2
 	HostName 192.168.50.18
