@@ -34,7 +34,7 @@ Host moku
 
 # nas -------------------------
 Host diskstation
-	HostName 192.168.50.132
+	HostName 192.168.50.60
 	Port 20
 	User leafbird
   SetEnv TERM=xterm-256color
