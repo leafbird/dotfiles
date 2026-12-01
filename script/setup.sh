@@ -20,7 +20,14 @@ if ! command -v stow >/dev/null 2>&1; then
 fi
 
 # --- stow 패키지 ---
-STOW_PACKAGES=(git zsh nvim ghostty kitty claude hyprland waybar gemini)
+STOW_PACKAGES=(zsh nvim ghostty kitty claude hyprland waybar gemini)
+
+# --- gitconfig (심링크 대신 include 스텁: 도구가 쓰는 global 설정이 repo 가 아닌 이 파일에 쌓이게 한다) ---
+if [ -e ~/.gitconfig ] || [ -L ~/.gitconfig ]; then
+  info "gitconfig: ~/.gitconfig 가 이미 있어 건너뜀"
+else
+  printf '[include]\n\tpath = %s/git/.gitconfig\n' "$DOTFILES" > ~/.gitconfig && ok "gitconfig: include 스텁 생성"
+fi
 
 for pkg in "${STOW_PACKAGES[@]}"; do
   if [ -d "$DOTFILES/$pkg" ]; then

@@ -8,7 +8,11 @@ set "DOTFILES=%CD%"
 if exist "%userprofile%\.gitconfig" (
     echo [SKIP] .gitconfig already exists
 ) else (
-    mklink "%userprofile%\.gitconfig" "%DOTFILES%\git\.gitconfig" && echo [ OK ] .gitconfig || echo [FAIL] .gitconfig
+    :: 심링크 대신 include 스텁. 도구가 쓰는 global 설정이 repo 가 아닌 이 파일에 쌓이게 한다.
+    (
+        echo [include]
+        echo     path = %DOTFILES:\=/%/git/.gitconfig
+    ) > "%userprofile%\.gitconfig" && echo [ OK ] .gitconfig || echo [FAIL] .gitconfig
 )
 
 :: ------- ssh config -------

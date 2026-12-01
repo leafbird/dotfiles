@@ -16,7 +16,6 @@ stow 패키지는 홈 디렉토리 기준의 경로를 그대로 유지한다.
 
 | 패키지 | 대상 경로 | 설명 |
 |--------|-----------|------|
-| `git` | `~/.gitconfig` | Git 설정 (user: choisungki, VSCode diff/merge) |
 | `zsh` | `~/.zshrc` | Zsh 설정 (oh-my-zsh, plugins, nvm) |
 | `nvim` | `~/.config/nvim/` | Neovim (lazy.nvim, 16+ 플러그인, Lua 기반) |
 | `ghostty` | `~/.config/ghostty/` | Ghostty 터미널 (Gruvbox Dark, Hack Nerd Font) |
@@ -30,6 +29,7 @@ stow 패키지는 홈 디렉토리 기준의 경로를 그대로 유지한다.
 
 | 디렉토리 | 설명 |
 |-----------|------|
+| `git/` | 공용 Git 설정. `~/.gitconfig` 는 심링크가 아니라 이 파일을 include 하는 장비별 실파일이다. `git config --global` 쓰기(GCM·d2 등)가 repo 를 더럽히지 않게 하려는 것. 장비별 설정은 `~/.gitconfig` 에 직접 둔다. |
 | `ssh/` | SSH config (home/office 분리). setup 스크립트에서 선택하여 심링크. |
 | `vim/` | Vim/GVim 설정 (`_vimrc`, `_gvimrc`). Windows용. |
 | `pwsh/` | PowerShell 프로필 + Setup.ps1. 별도 스크립트로 설정. |
