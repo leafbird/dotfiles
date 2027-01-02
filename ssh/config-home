@@ -57,6 +57,11 @@ Host pi2
 	HostName 192.168.50.18
 	User florist
 
+# windows -------------------
+Host ser7-2
+	HostName 100.89.173.87
+	User kjcks
+
 # linux -------------------
 Host leafbird
 	HostName 192.168.50.9
