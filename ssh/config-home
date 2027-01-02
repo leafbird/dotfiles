@@ -59,7 +59,7 @@ Host pi2
 
 # windows -------------------
 Host ser7-2
-	HostName 192.168.50.189
+	HostName ser7-2.local
 	User kjcks
 
 # linux -------------------
